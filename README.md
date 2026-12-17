@@ -23,7 +23,7 @@
 1. **同步上游版本** — 从 `gitkraken/vscode-gitlens` 拉取指定 tag 或最新 release。
 2. **应用本地改动** — 运行 `scripts/apply-patches.mjs`，按**函数名**定位并重写目标函数。每条改动都带 `--expect-version`（构建的必须是解析出来的那个版本）与 `--assert-fresh`（这一轮必须把每一条都改到）；任何一条被误判成「已应用」都会让构建变红，而不是悄悄出一个少打补丁的包。
 3. **构建扩展包** — 执行 `pnpm install`、`oxfmt` 代码规范化与 `pnpm package` 编译；编译内部会并行跑 `oxlint --type-aware --type-check --deny-warnings`、依赖检查、l10n 检查与格式检查，任一不过即构建失败。
-4. **发布 Release** — 计算 SHA-256 校验和，附上上游 CHANGELOG 对应版本的条目，并在发布后校验 `.vsix` 与 `.sha256` 确实挂到了 Release 上。
+4. **发布 Release** — 改写 VSIX 内的仓库/支持链接，生成 GitHub Release 更新索引，计算 SHA-256 校验和，附上上游 CHANGELOG 对应版本的条目，并在发布后校验三份资产确实挂到了 Release 上。
 
 ## 🚀 触发方式
 
@@ -49,7 +49,28 @@ schedule:
 
 - **`.vsix` 安装包**：`gitlens-19.4.0.vsix`
 - **SHA-256 校验和**：`gitlens-19.4.0.vsix.sha256`
-- **GitHub Release**：包含安装文件、校验和与上游 CHANGELOG 中该版本的条目
+- **GitHub Release**：包含安装文件、校验和、更新索引与上游 CHANGELOG 中该版本的条目
+
+### 更新索引
+
+VSIX 内的扩展 ID 仍是上游的 `eamodio.gitlens`，VS Code 的 Marketplace 更新查询也仍按这个 ID 进行；侧载包不会、也不能让编辑器改查 GitHub Release。因此本仓库额外发布一份 GitHub 更新索引：
+
+```text
+https://github.com/aliveranme/Rebuild-gitlens/raw/main/update-index.json
+```
+
+索引里的每条记录都指向本仓库 GitHub Release 的 `.vsix` 与 `.sha256`，不会回到上游 Marketplace。VSIX 内 `package.json` 也会写入同一地址（`rebuildGitlens.updateIndex`），扩展的仓库、支持、Learn 链接均指向本仓库。需要手动升级时，按索引里的 `downloadUrl` 重新下载安装即可。
+
+发布工作流会同时更新 `main` 分支上的这份索引和本次 Release 的 `update-index.json` 资产；前者是固定读取地址，后者方便从单个 Release 直接取用。
+
+本地也可以生成或校验索引：
+
+```bash
+node scripts/release-index.mjs --output update-index.json
+node scripts/release-index.mjs --output update-index.json --check
+```
+
+第一条会用本仓库的 GitHub Release 列表重写索引，第二条确认已提交的索引没有落后于实际 Release。
 
 下载后可以自校验：
 
@@ -148,7 +169,7 @@ gh workflow run "Fix gitlens and build" -R aliveranme/Rebuild-gitlens -f version
 ```
 
 - 重发前后的文件名与版本号完全相同，只有 `.sha256` 内容不同 —— 已下载的用户请用校验和确认自己手里的是哪一版
-- 侧载的扩展不会自动更新，升级时需要重新下载安装；产物仅供个人测试与学习研究使用
+- 侧载的扩展不会自动更新；升级时从 [Releases](https://github.com/aliveranme/Rebuild-gitlens/releases) 或 `update-index.json` 里的 `downloadUrl` 重新下载安装，产物仅供个人测试与学习研究使用
 
 ## 🔗 相关链接
 

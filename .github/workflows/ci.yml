@@ -51,6 +51,14 @@ jobs:
               # syntax of the guide's code blocks.
               run: node --test scripts/__tests__/*.test.mjs
 
+            - name: Verify the release index
+              run: |
+                  set -euo pipefail
+                  node scripts/release-index.mjs \
+                      --repo "$GITHUB_REPOSITORY" \
+                      --output update-index.json \
+                      --validate-only
+
     validate:
         name: Validate Modifications Against Upstream
         runs-on: ubuntu-latest

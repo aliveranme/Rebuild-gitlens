@@ -184,6 +184,16 @@ jobs:
             - name: Package extension
               run: pnpm package
 
+            - name: Patch VSIX update metadata
+              run: |
+                  set -euo pipefail
+                  vsix=$(find . -maxdepth 1 -name 'gitlens-*.vsix' -print -quit)
+                  if [[ -z "$vsix" ]]; then
+                      echo "::error::pnpm package did not produce a gitlens-*.vsix"
+                      exit 1
+                  fi
+                  node "$RUNNER_TEMP/codemod/patch-vsix.mjs" "$vsix"
+
             - name: Get package name
               run: |
                   set -euo pipefail
@@ -191,6 +201,19 @@ jobs:
                   version=$(node -p "require('./package.json').version")
                   echo "PACKAGE_NAME=${name}-${version}.vsix" >> "$GITHUB_ENV"
                   echo "PACKAGE_VERSION=${version}" >> "$GITHUB_ENV"
+
+            - name: Generate update index
+              env:
+                  GH_TOKEN: ${{ github.token }}
+              run: |
+                  set -euo pipefail
+                  RELEASE_PUBLISHED_AT=$(date -u +%Y-%m-%dT%H:%M:%SZ)
+                  export RELEASE_PUBLISHED_AT
+                  node "$RUNNER_TEMP/codemod/release-index.mjs" \
+                      --repo "$GITHUB_REPOSITORY" \
+                      --token "$GH_TOKEN" \
+                      --include-tag "$VERSION" \
+                      --output "$RUNNER_TEMP/update-index.json"
 
             - name: Generate Checksum
               run: |
@@ -234,6 +257,7 @@ jobs:
                   files: |
                       ./${{ env.PACKAGE_NAME }}
                       ./${{ env.PACKAGE_NAME }}.sha256
+                      ${{ runner.temp }}/update-index.json
 
             - name: Verify the release carries both assets
               env:
@@ -247,12 +271,49 @@ jobs:
                   assets=$(gh release view "$VERSION" --repo "$GITHUB_REPOSITORY" --json assets --jq '.assets[].name')
                   echo "$assets"
 
-                  for expected in "$PACKAGE_NAME" "$PACKAGE_NAME.sha256"; do
+                  for expected in "$PACKAGE_NAME" "$PACKAGE_NAME.sha256" "update-index.json"; do
                       if ! grep -qx "$expected" <<< "$assets"; then
                           echo "::error::release $VERSION is missing $expected"
                           exit 1
                       fi
                   done
+
+            - name: Publish the update index
+              env:
+                  GH_TOKEN: ${{ github.token }}
+              run: |
+                  set -euo pipefail
+
+                  # The index is read from the default branch; the release asset is only a mirror.
+                  # `gh api` creates one commit with the generated document, so a build never pushes
+                  # to a branch it has not checked out and never rewrites an unrelated file.
+                  current=$(mktemp)
+                  trap 'rm -f "$current" "$payload"' EXIT
+                  gh api "repos/$GITHUB_REPOSITORY/contents/update-index.json" --jq '.content' 2>/dev/null \
+                      | base64 -d > "$current" || true
+
+                  if [[ -s "$current" ]] && cmp -s "$current" "$RUNNER_TEMP/update-index.json"; then
+                      echo "update-index.json already matches $VERSION; nothing to commit."
+                      exit 0
+                  fi
+
+                  encoded=$(base64 -w0 "$RUNNER_TEMP/update-index.json")
+                  payload=$(mktemp)
+
+                  sha=$(gh api "repos/$GITHUB_REPOSITORY/contents/update-index.json" --jq '.sha' 2>/dev/null || true)
+                  if [[ -n "$sha" ]]; then
+                      printf '{"message":"chore: update release index for %s","content":"%s","sha":"%s"}\n' \
+                          "$VERSION" "$encoded" "$sha" > "$payload"
+                  else
+                      printf '{"message":"chore: update release index for %s","content":"%s"}\n' \
+                          "$VERSION" "$encoded" > "$payload"
+                  fi
+
+                  if ! gh api --method PUT "repos/$GITHUB_REPOSITORY/contents/update-index.json" --input "$payload" > /dev/null; then
+                      echo "::error::could not commit update-index.json; the release itself is intact"
+                      exit 1
+                  fi
+                  echo "Published update-index.json for $VERSION."
 
             - name: Report failure
               if: failure()

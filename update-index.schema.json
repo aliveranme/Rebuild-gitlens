@@ -1,0 +1,29 @@
+{
+	"$schema": "https://json-schema.org/draft/2020-12/schema",
+	"$id": "https://raw.githubusercontent.com/aliveranme/Rebuild-gitlens/main/update-index.schema.json",
+	"title": "Rebuild GitLens update index",
+	"type": "object",
+	"required": ["repository", "generatedAt", "releases"],
+	"additionalProperties": false,
+	"properties": {
+		"$schema": { "type": "string" },
+		"repository": { "type": "string", "pattern": "^[^/\\s]+/[^/\\s]+$" },
+		"generatedAt": { "type": "string", "format": "date-time" },
+		"releases": { "type": "array", "items": { "$ref": "#/$defs/release" } }
+	},
+	"$defs": {
+		"release": {
+			"type": "object",
+			"required": ["version", "tag", "releasedAt", "downloadUrl", "pageUrl"],
+			"additionalProperties": false,
+			"properties": {
+				"version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+" },
+				"tag": { "type": "string" },
+				"releasedAt": { "type": "string", "format": "date-time" },
+				"downloadUrl": { "type": "string", "format": "uri" },
+				"checksumUrl": { "type": "string", "format": "uri" },
+				"pageUrl": { "type": "string", "format": "uri" }
+			}
+		}
+	}
+}

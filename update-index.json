@@ -1,0 +1,191 @@
+{
+	"$schema": "https://github.com/aliveranme/Rebuild-gitlens/raw/main/update-index.schema.json",
+	"repository": "aliveranme/Rebuild-gitlens",
+	"generatedAt": "2026-12-16T10:34:58Z",
+	"releases": [
+		{
+			"version": "19.8.0",
+			"tag": "v19.8.0",
+			"releasedAt": "2026-12-16T10:34:58Z",
+			"downloadUrl": "https://github.com/aliveranme/Rebuild-gitlens/releases/download/v19.8.0/gitlens-19.8.0.vsix",
+			"pageUrl": "https://github.com/aliveranme/Rebuild-gitlens/releases/tag/v19.8.0",
+			"checksumUrl": "https://github.com/aliveranme/Rebuild-gitlens/releases/download/v19.8.0/gitlens-19.8.0.vsix.sha256"
+		},
+		{
+			"version": "19.7.0",
+			"tag": "v19.7.0",
+			"releasedAt": "2026-11-25T06:03:30Z",
+			"downloadUrl": "https://github.com/aliveranme/Rebuild-gitlens/releases/download/v19.7.0/gitlens-19.7.0.vsix",
+			"pageUrl": "https://github.com/aliveranme/Rebuild-gitlens/releases/tag/v19.7.0",
+			"checksumUrl": "https://github.com/aliveranme/Rebuild-gitlens/releases/download/v19.7.0/gitlens-19.7.0.vsix.sha256"
+		},
+		{
+			"version": "19.6.1",
+			"tag": "v19.6.1",
+			"releasedAt": "2026-11-20T20:44:14Z",
+			"downloadUrl": "https://github.com/aliveranme/Rebuild-gitlens/releases/download/v19.6.1/gitlens-19.6.1.vsix",
+			"pageUrl": "https://github.com/aliveranme/Rebuild-gitlens/releases/tag/v19.6.1",
+			"checksumUrl": "https://github.com/aliveranme/Rebuild-gitlens/releases/download/v19.6.1/gitlens-19.6.1.vsix.sha256"
+		},
+		{
+			"version": "19.6.0",
+			"tag": "v19.6.0",
+			"releasedAt": "2026-11-11T03:45:28Z",
+			"downloadUrl": "https://github.com/aliveranme/Rebuild-gitlens/releases/download/v19.6.0/gitlens-19.6.0.vsix",
+			"pageUrl": "https://github.com/aliveranme/Rebuild-gitlens/releases/tag/v19.6.0",
+			"checksumUrl": "https://github.com/aliveranme/Rebuild-gitlens/releases/download/v19.6.0/gitlens-19.6.0.vsix.sha256"
+		},
+		{
+			"version": "19.5.0",
+			"tag": "v19.5.0",
+			"releasedAt": "2026-10-28T03:01:36Z",
+			"downloadUrl": "https://github.com/aliveranme/Rebuild-gitlens/releases/download/v19.5.0/gitlens-19.5.0.vsix",
+			"pageUrl": "https://github.com/aliveranme/Rebuild-gitlens/releases/tag/v19.5.0",
+			"checksumUrl": "https://github.com/aliveranme/Rebuild-gitlens/releases/download/v19.5.0/gitlens-19.5.0.vsix.sha256"
+		},
+		{
+			"version": "19.4.0",
+			"tag": "v19.4.0",
+			"releasedAt": "2026-10-16T10:44:40Z",
+			"downloadUrl": "https://github.com/aliveranme/Rebuild-gitlens/releases/download/v19.4.0/gitlens-19.4.0.vsix",
+			"pageUrl": "https://github.com/aliveranme/Rebuild-gitlens/releases/tag/v19.4.0",
+			"checksumUrl": "https://github.com/aliveranme/Rebuild-gitlens/releases/download/v19.4.0/gitlens-19.4.0.vsix.sha256"
+		},
+		{
+			"version": "19.3.0",
+			"tag": "v19.3.0",
+			"releasedAt": "2026-10-02T03:06:54Z",
+			"downloadUrl": "https://github.com/aliveranme/Rebuild-gitlens/releases/download/v19.3.0/gitlens-19.3.0.vsix",
+			"pageUrl": "https://github.com/aliveranme/Rebuild-gitlens/releases/tag/v19.3.0",
+			"checksumUrl": "https://github.com/aliveranme/Rebuild-gitlens/releases/download/v19.3.0/gitlens-19.3.0.vsix.sha256"
+		},
+		{
+			"version": "19.2.0",
+			"tag": "v19.2.0",
+			"releasedAt": "2026-09-17T02:23:40Z",
+			"downloadUrl": "https://github.com/aliveranme/Rebuild-gitlens/releases/download/v19.2.0/gitlens-19.2.0.vsix",
+			"pageUrl": "https://github.com/aliveranme/Rebuild-gitlens/releases/tag/v19.2.0",
+			"checksumUrl": "https://github.com/aliveranme/Rebuild-gitlens/releases/download/v19.2.0/gitlens-19.2.0.vsix.sha256"
+		},
+		{
+			"version": "19.1.0",
+			"tag": "v19.1.0",
+			"releasedAt": "2026-09-02T01:56:46Z",
+			"downloadUrl": "https://github.com/aliveranme/Rebuild-gitlens/releases/download/v19.1.0/gitlens-19.1.0.vsix",
+			"pageUrl": "https://github.com/aliveranme/Rebuild-gitlens/releases/tag/v19.1.0",
+			"checksumUrl": "https://github.com/aliveranme/Rebuild-gitlens/releases/download/v19.1.0/gitlens-19.1.0.vsix.sha256"
+		},
+		{
+			"version": "19.0.1",
+			"tag": "v19.0.1",
+			"releasedAt": "2026-08-16T21:03:35Z",
+			"downloadUrl": "https://github.com/aliveranme/Rebuild-gitlens/releases/download/v19.0.1/gitlens-19.0.1.vsix",
+			"pageUrl": "https://github.com/aliveranme/Rebuild-gitlens/releases/tag/v19.0.1"
+		},
+		{
+			"version": "19.0.0",
+			"tag": "v19.0.0",
+			"releasedAt": "2026-08-13T01:04:49Z",
+			"downloadUrl": "https://github.com/aliveranme/Rebuild-gitlens/releases/download/v19.0.0/gitlens-19.0.0.vsix",
+			"pageUrl": "https://github.com/aliveranme/Rebuild-gitlens/releases/tag/v19.0.0"
+		},
+		{
+			"version": "18.3.0",
+			"tag": "v18.3.0",
+			"releasedAt": "2026-07-10T06:30:43Z",
+			"downloadUrl": "https://github.com/aliveranme/Rebuild-gitlens/releases/download/v18.3.0/gitlens-18.3.0.vsix",
+			"pageUrl": "https://github.com/aliveranme/Rebuild-gitlens/releases/tag/v18.3.0"
+		},
+		{
+			"version": "18.2.0",
+			"tag": "v18.2.0",
+			"releasedAt": "2026-06-16T02:46:41Z",
+			"downloadUrl": "https://github.com/aliveranme/Rebuild-gitlens/releases/download/v18.2.0/gitlens-18.2.0.vsix",
+			"pageUrl": "https://github.com/aliveranme/Rebuild-gitlens/releases/tag/v18.2.0"
+		},
+		{
+			"version": "18.1.0",
+			"tag": "v18.1.0",
+			"releasedAt": "2026-06-10T00:32:59Z",
+			"downloadUrl": "https://github.com/aliveranme/Rebuild-gitlens/releases/download/v18.1.0/gitlens-18.1.0.vsix",
+			"pageUrl": "https://github.com/aliveranme/Rebuild-gitlens/releases/tag/v18.1.0"
+		},
+		{
+			"version": "18.0.0",
+			"tag": "v18.0.0",
+			"releasedAt": "2026-05-28T08:45:06Z",
+			"downloadUrl": "https://github.com/aliveranme/Rebuild-gitlens/releases/download/v18.0.0/gitlens-18.0.0.vsix",
+			"pageUrl": "https://github.com/aliveranme/Rebuild-gitlens/releases/tag/v18.0.0"
+		},
+		{
+			"version": "17.12.2",
+			"tag": "v17.12.2",
+			"releasedAt": "2026-04-23T01:48:14Z",
+			"downloadUrl": "https://github.com/aliveranme/Rebuild-gitlens/releases/download/v17.12.2/gitlens-17.12.2.vsix",
+			"pageUrl": "https://github.com/aliveranme/Rebuild-gitlens/releases/tag/v17.12.2"
+		},
+		{
+			"version": "17.12.1",
+			"tag": "v17.12.1",
+			"releasedAt": "2026-04-18T01:24:48Z",
+			"downloadUrl": "https://github.com/aliveranme/Rebuild-gitlens/releases/download/v17.12.1/gitlens-17.12.1.vsix",
+			"pageUrl": "https://github.com/aliveranme/Rebuild-gitlens/releases/tag/v17.12.1"
+		},
+		{
+			"version": "17.12.0",
+			"tag": "v17.12.0",
+			"releasedAt": "2026-04-15T03:35:52Z",
+			"downloadUrl": "https://github.com/aliveranme/Rebuild-gitlens/releases/download/v17.12.0/gitlens-17.12.0.vsix",
+			"pageUrl": "https://github.com/aliveranme/Rebuild-gitlens/releases/tag/v17.12.0"
+		},
+		{
+			"version": "17.11.1",
+			"tag": "v17.11.1",
+			"releasedAt": "2026-03-12T01:07:33Z",
+			"downloadUrl": "https://github.com/aliveranme/Rebuild-gitlens/releases/download/v17.11.1/gitlens-17.11.1.vsix",
+			"pageUrl": "https://github.com/aliveranme/Rebuild-gitlens/releases/tag/v17.11.1"
+		},
+		{
+			"version": "17.11.0",
+			"tag": "v17.11.0",
+			"releasedAt": "2026-03-06T09:39:14Z",
+			"downloadUrl": "https://github.com/aliveranme/Rebuild-gitlens/releases/download/v17.11.0/gitlens-17.11.0.vsix",
+			"pageUrl": "https://github.com/aliveranme/Rebuild-gitlens/releases/tag/v17.11.0"
+		},
+		{
+			"version": "17.10.2",
+			"tag": "v17.10.2",
+			"releasedAt": "2026-02-27T01:11:50Z",
+			"downloadUrl": "https://github.com/aliveranme/Rebuild-gitlens/releases/download/v17.10.2/gitlens-17.10.2.vsix",
+			"pageUrl": "https://github.com/aliveranme/Rebuild-gitlens/releases/tag/v17.10.2"
+		},
+		{
+			"version": "17.10.1",
+			"tag": "v17.10.1",
+			"releasedAt": "2026-02-20T01:12:21Z",
+			"downloadUrl": "https://github.com/aliveranme/Rebuild-gitlens/releases/download/v17.10.1/gitlens-17.10.1.vsix",
+			"pageUrl": "https://github.com/aliveranme/Rebuild-gitlens/releases/tag/v17.10.1"
+		},
+		{
+			"version": "17.10.0",
+			"tag": "v17.10.0",
+			"releasedAt": "2026-02-12T01:16:34Z",
+			"downloadUrl": "https://github.com/aliveranme/Rebuild-gitlens/releases/download/v17.10.0/gitlens-17.10.0.vsix",
+			"pageUrl": "https://github.com/aliveranme/Rebuild-gitlens/releases/tag/v17.10.0"
+		},
+		{
+			"version": "17.9.0",
+			"tag": "v17.9.0",
+			"releasedAt": "2026-01-14T01:03:54Z",
+			"downloadUrl": "https://github.com/aliveranme/Rebuild-gitlens/releases/download/v17.9.0/gitlens-17.9.0.vsix",
+			"pageUrl": "https://github.com/aliveranme/Rebuild-gitlens/releases/tag/v17.9.0"
+		},
+		{
+			"version": "17.8.1",
+			"tag": "v17.8.1",
+			"releasedAt": "2025-12-29T19:30:59Z",
+			"downloadUrl": "https://github.com/aliveranme/Rebuild-gitlens/releases/download/v17.8.1/gitlens-17.8.1.vsix",
+			"pageUrl": "https://github.com/aliveranme/Rebuild-gitlens/releases/tag/v17.8.1"
+		}
+	]
+}
